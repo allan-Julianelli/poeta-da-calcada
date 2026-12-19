@@ -94,6 +94,10 @@ h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; }
 .vizinhos a { text-decoration: none; border-bottom: 1px solid var(--suave); }
 .pagina .todos { text-align: center; }
 
+/* páginas internas: o cabeçalho acompanha a largura da coluna de leitura, logo perto do texto */
+.interna .topo { max-width: 44rem; margin: 0 auto; padding-inline: 1.25rem; }
+.interna.larga .topo { max-width: 64rem; }
+
 /* Poesias: duas colunas no computador */
 .pagina-larga { max-width: 64rem; }
 @media (min-width: 800px) {
