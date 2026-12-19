@@ -38,7 +38,7 @@ def test_em_breve_so_no_indice_sem_link_e_sem_texto(tmp_path):
     for html in saida.rglob("*.html"):
         assert "TEXTO-SECRETO" not in html.read_text()
     indice = (saida / "poemas" / "index.html").read_text()
-    assert "Segredo" in indice and 'href="/poemas/segredo' not in indice
+    assert "Segredo" in indice and 'poemas/segredo' not in indice
 
 
 def test_anterior_proximo_pulam_em_breve(tmp_path):
@@ -87,3 +87,13 @@ def test_epigrafe_aparece_depois_da_assinatura(tmp_path):
     construir(c, saida, date(2026, 12, 19))
     html = (saida / "poemas" / "terceiro" / "index.html").read_text()
     assert html.index("Allan Julianelli – 1998") < html.index("Citação X")
+
+
+def test_links_relativos_funcionam_sem_servidor(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    poema = (saida / "poemas" / "primeiro" / "index.html").read_text()
+    assert 'href="../../static/site.css"' in poema
+    assert 'href="../../index.html"' in poema
+    raiz = (saida / "index.html").read_text()
+    assert 'href="static/site.css"' in raiz and 'href="poemas/index.html"' in raiz

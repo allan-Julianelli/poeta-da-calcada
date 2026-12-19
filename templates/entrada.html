@@ -5,13 +5,13 @@
   {% if poema %}
   <p class="rotulo">Poema do dia</p>
   <article class="poema">
-    <h2><a href="{{ base }}/poemas/{{ poema.slug }}/">{{ poema.titulo }}</a></h2>
+    <h2><a href="{{ base }}poemas/{{ poema.slug }}/index.html">{{ poema.titulo }}</a></h2>
     {% for estrofe in poema.estrofes %}
     <p class="estrofe">{% for verso in estrofe %}{{ verso }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
     {% endfor %}
     <p class="assinatura">{{ poema.assinatura }}</p>
   </article>
   {% endif %}
-  <p><a class="botao" href="{{ base }}/poemas/">Ver todos os poemas</a></p>
+  <p><a class="botao" href="{{ base }}poemas/index.html">Ver todos os poemas</a></p>
 </section>
 {% endblock %}

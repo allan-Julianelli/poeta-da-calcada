@@ -10,7 +10,7 @@
   {% if poema.epigrafe %}<div class="epigrafe">{% for linha in poema.epigrafe %}<p>{{ linha }}</p>{% endfor %}</div>{% endif %}
 </article>
 <nav class="vizinhos">
-  {% if anterior %}<a href="{{ base }}/poemas/{{ anterior.slug }}/">← {{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
-  {% if proximo %}<a href="{{ base }}/poemas/{{ proximo.slug }}/">{{ proximo.titulo }} →</a>{% endif %}
+  {% if anterior %}<a href="{{ base }}poemas/{{ anterior.slug }}/index.html">← {{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
+  {% if proximo %}<a href="{{ base }}poemas/{{ proximo.slug }}/index.html">{{ proximo.titulo }} →</a>{% endif %}
 </nav>
 {% endblock %}

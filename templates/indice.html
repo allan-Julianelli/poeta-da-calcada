@@ -8,7 +8,7 @@
   <ul>
   {% for p in itens %}
     {% if p.status == "liberado" %}
-    <li><a href="{{ base }}/poemas/{{ p.slug }}/">{{ p.titulo }}</a></li>
+    <li><a href="{{ base }}poemas/{{ p.slug }}/index.html">{{ p.titulo }}</a></li>
     {% else %}
     <li class="embreve">{{ p.titulo }} <small>em breve</small></li>
     {% endif %}

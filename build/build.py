@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 import shutil
 import sys
 from datetime import date
@@ -38,7 +37,7 @@ def _texto(arquivo: Path) -> list[str]:
     return [b.strip() for b in arquivo.read_text(encoding="utf-8").split("\n\n") if b.strip()]
 
 
-def construir(conteudo: Path, saida: Path, hoje: date, base: str = "") -> None:
+def construir(conteudo: Path, saida: Path, hoje: date) -> None:
     conteudo, saida = Path(conteudo), Path(saida)
     todos = carregar(conteudo / "Poemas")
     validar(todos)
@@ -53,12 +52,12 @@ def construir(conteudo: Path, saida: Path, hoje: date, base: str = "") -> None:
         loader=FileSystemLoader(RAIZ / "templates"),
         autoescape=select_autoescape(["html"]),
     )
-    ctx = {"base": base, "nomes_partes": NOMES_PARTES}
+    ctx = {"nomes_partes": NOMES_PARTES}
 
     def escrever(caminho: str, modelo: str, **dados):
         destino = saida / caminho
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(env.get_template(modelo).render(**ctx, **dados), encoding="utf-8")
+        destino.write_text(env.get_template(modelo).render(**ctx, base="../" * caminho.count("/"), **dados), encoding="utf-8")
 
     escrever("index.html", "entrada.html", poema=poema_do_dia(todos, hoje))
 
@@ -89,6 +88,5 @@ if __name__ == "__main__":
         RAIZ / "conteudo",
         RAIZ / "dist",
         date.today(),
-        base=os.environ.get("SITE_BASE", ""),
     )
     print("dist/ gerado", file=sys.stderr)
