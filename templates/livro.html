@@ -1,6 +1,10 @@
 {% extends "base.html" %}
-{% block titulo %}O livro · Poeta da Calçada{% endblock %}
+{% from "macros.html" import titulo %}
+{% block titulo %}O Livro · Poeta da Calçada{% endblock %}
 {% block conteudo %}
-<h1>O livro</h1>
+<div class="pagina">
+<h1>{{ titulo("o-livro", "O Livro", classe="tit-pagina") }}</h1>
 {% for p in paragrafos %}<p class="texto">{{ p }}</p>{% endfor %}
+<p class="todos"><a href="{{ base }}poesias.html">Todos os Poemas</a></p>
+</div>
 {% endblock %}

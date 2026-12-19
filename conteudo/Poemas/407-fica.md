@@ -4,6 +4,7 @@ parte: 4
 ordem: 7
 status: liberado
 ano: 26/06/2004
+destaque: false
 ---
 Acorda, criança!
 Esquece essa vida de desesperança,

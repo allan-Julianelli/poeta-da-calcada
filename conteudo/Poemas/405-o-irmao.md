@@ -6,6 +6,7 @@ status: liberado
 ano: '1993'
 epigrafe:
 - Márcio faleceu em 25/11/2020.
+destaque: false
 ---
 O destino nos uniu e ele mesmo nos separou...
 Desencontros, desavenças...

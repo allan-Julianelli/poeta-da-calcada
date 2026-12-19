@@ -3,6 +3,7 @@ titulo: Sim, eu amo
 parte: 1
 ordem: 6
 status: liberado
+destaque: false
 ---
 Confesso que amo!
 

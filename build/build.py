@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from PIL import Image
 
 from build.poema import Poema, carregar
 from build.regras import em_breve, publicaveis, validar
@@ -22,13 +23,19 @@ NOMES_PARTES = {
     7: "O ofício",
     8: "Fecho",
 }
+MAX_VERSOS_DO_DIA = 28
+
+
+def candidatos_do_dia(poemas: list[Poema]) -> list[Poema]:
+    """Poemas liberados, marcados como destaque e curtos o bastante para a página de entrada."""
+    return [p for p in publicaveis(poemas) if p.destaque and p.num_versos <= MAX_VERSOS_DO_DIA]
 
 
 def poema_do_dia(poemas: list[Poema], hoje: date) -> Poema | None:
-    liberados = publicaveis(poemas)
-    if not liberados:
+    candidatos = candidatos_do_dia(poemas)
+    if not candidatos:
         return None
-    return liberados[hoje.toordinal() % len(liberados)]
+    return candidatos[(hoje - date(1970, 1, 1)).days % len(candidatos)]
 
 
 def _texto(arquivo: Path) -> list[str]:
@@ -47,46 +54,56 @@ def construir(conteudo: Path, saida: Path, hoje: date) -> None:
         shutil.rmtree(saida)
     saida.mkdir(parents=True)
     shutil.copytree(RAIZ / "static", saida / "static")
+    shutil.copytree(RAIZ / "img", saida / "img", ignore=shutil.ignore_patterns("originais"))
 
-    env = Environment(
-        loader=FileSystemLoader(RAIZ / "templates"),
-        autoescape=select_autoescape(["html"]),
-    )
-    ctx = {"nomes_partes": NOMES_PARTES}
+    env = Environment(loader=FileSystemLoader(RAIZ / "templates"), autoescape=select_autoescape(["html"]))
+
+    def dimensoes(caminho: str) -> tuple[int, int]:
+        with Image.open(RAIZ / caminho) as im:
+            return im.size
+
+    def tem_imagem(caminho: str) -> bool:
+        return (RAIZ / caminho).exists()
+
+    env.globals.update(dimensoes=dimensoes, tem_imagem=tem_imagem, nomes_partes=NOMES_PARTES)
 
     def escrever(caminho: str, modelo: str, **dados):
         destino = saida / caminho
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(env.get_template(modelo).render(**ctx, base="../" * caminho.count("/"), **dados), encoding="utf-8")
+        base = "../" * caminho.count("/")
+        destino.write_text(env.get_template(modelo).render(base=base, **dados), encoding="utf-8")
 
-    escrever("index.html", "entrada.html", poema=poema_do_dia(todos, hoje))
+    candidatos = candidatos_do_dia(todos)
+    escrever(
+        "index.html",
+        "entrada.html",
+        poema=poema_do_dia(todos, hoje),
+        candidatos=[
+            {"t": p.titulo, "u": f"poemas/{p.slug}.html", "e": p.estrofes, "a": p.assinatura}
+            for p in candidatos
+        ],
+        sobre=_texto(conteudo / "sobre.md"),
+    )
 
-    partes = {}
+    partes: dict[int, list[Poema]] = {}
     for p in sorted(todos, key=lambda p: (p.parte, p.ordem)):
         if p.status == "fora":
             continue
-        partes.setdefault(p.parte, []).append(
-            p if p.status == "liberado" else em_breve([p])[0]
-        )
-    escrever("poemas/index.html", "indice.html", partes=partes)
+        partes.setdefault(p.parte, []).append(p if p.status == "liberado" else em_breve([p])[0])
+    escrever("poesias.html", "indice.html", partes=partes)
 
     for i, p in enumerate(liberados):
         escrever(
-            f"poemas/{p.slug}/index.html",
+            f"poemas/{p.slug}.html",
             "poema.html",
             poema=p,
             anterior=liberados[i - 1] if i > 0 else None,
             proximo=liberados[i + 1] if i < len(liberados) - 1 else None,
         )
 
-    escrever("sobre/index.html", "sobre.html", paragrafos=_texto(conteudo / "sobre.md"))
-    escrever("livro/index.html", "livro.html", paragrafos=_texto(conteudo / "livro.md"))
+    escrever("livro.html", "livro.html", paragrafos=_texto(conteudo / "livro.md"))
 
 
 if __name__ == "__main__":
-    construir(
-        RAIZ / "conteudo",
-        RAIZ / "dist",
-        date.today(),
-    )
+    construir(RAIZ / "conteudo", RAIZ / "dist", date.today())
     print("dist/ gerado", file=sys.stderr)

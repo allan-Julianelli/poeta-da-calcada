@@ -4,6 +4,7 @@ parte: 4
 ordem: 4
 status: liberado
 ano: 14/08/1992
+destaque: false
 ---
 Promíscuo é todo sentimento gerado no pecado.
 

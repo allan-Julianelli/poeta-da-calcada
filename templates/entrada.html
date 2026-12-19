@@ -1,17 +1,60 @@
 {% extends "base.html" %}
+{% from "macros.html" import titulo %}
+{% block classe %}inicio{% endblock %}
+{% block topo %}
+<header class="hero">
+  {% include "menu.html" %}
+  <div class="hero-marca">
+    <img class="hero-logo" src="{{ base }}img/logo.webp" alt="" width="320" height="{{ (320 * dimensoes('img/logo.webp')[1] / dimensoes('img/logo.webp')[0]) | round | int }}">
+    <div>
+      <h1>{{ titulo("poeta-da-calcada", "Poeta da Calçada", classe="tit-hero") }}</h1>
+      <p class="slogan">Poesia nua e crua, porque a vida não basta.</p>
+    </div>
+  </div>
+</header>
+{% endblock %}
 {% block conteudo %}
-<section class="entrada">
-  <p class="frase">Poesia nua e crua, porque a vida não basta.</p>
-  {% if poema %}
-  <p class="rotulo">Poema do dia</p>
-  <article class="poema">
-    <h2><a href="{{ base }}poemas/{{ poema.slug }}/index.html">{{ poema.titulo }}</a></h2>
-    {% for estrofe in poema.estrofes %}
-    <p class="estrofe">{% for verso in estrofe %}{{ verso }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-    {% endfor %}
-    <p class="assinatura">{{ poema.assinatura }}</p>
-  </article>
-  {% endif %}
-  <p><a class="botao" href="{{ base }}poemas/index.html">Ver todos os poemas</a></p>
+<section class="dia" id="poema-do-dia">
+  <picture class="dia-foto">
+    <source media="(min-width: 800px)" srcset="{{ base }}img/rua-noite.webp">
+    <img src="{{ base }}img/rua-noite-pequena.webp" alt="Um homem caminha sob a chuva, à noite" width="480" height="640" loading="lazy">
+  </picture>
+  <div class="dia-texto">
+    <h2>{{ titulo("poema-do-dia", "Poema do dia", classe="tit-dia") }}</h2>
+    {% if poema %}
+    <article class="dia-poema" id="dia-poema">
+      <h3><a href="{{ base }}poemas/{{ poema.slug }}.html">{{ poema.titulo }}</a></h3>
+      {% for estrofe in poema.estrofes %}
+      <p>{% for verso in estrofe %}{{ verso }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      {% endfor %}
+      <p class="assinatura">{{ poema.assinatura }}</p>
+    </article>
+    {% endif %}
+    <p class="todos"><a href="{{ base }}poesias.html">Todos os Poemas</a></p>
+  </div>
+</section>
+{% if candidatos %}
+<script>
+(function () {
+  var lista = {{ candidatos | tojson }};
+  var d = new Date();
+  var dias = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  var p = lista[dias % lista.length];
+  var el = document.getElementById("dia-poema");
+  if (!p || !el) return;
+  function t(s) { var n = document.createElement("span"); n.textContent = s; return n.innerHTML; }
+  var h = '<h3><a href="' + p.u + '">' + t(p.t) + '</a></h3>';
+  p.e.forEach(function (e) { h += "<p>" + e.map(t).join("<br>") + "</p>"; });
+  h += '<p class="assinatura">' + t(p.a) + "</p>";
+  el.innerHTML = h;
+})();
+</script>
+{% endif %}
+<section class="sobre" id="sobre">
+  <div class="sobre-texto">
+    <h2>{{ titulo("sobre-mim", "Sobre Mim", classe="tit-sobre") }}</h2>
+    {% for p in sobre %}<p>{{ p }}</p>{% endfor %}
+  </div>
+  <img class="sobre-foto" src="{{ base }}img/autor.webp" srcset="{{ base }}img/autor-pequena.webp 400w, {{ base }}img/autor.webp 800w" sizes="(min-width: 800px) 40vw, 80vw" alt="Allan Julianelli, o Poeta da Calçada" loading="lazy" width="800" height="813">
 </section>
 {% endblock %}

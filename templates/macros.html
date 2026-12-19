@@ -1,0 +1,20 @@
+{% macro titulo(nome, alt, texto=None, classe="") -%}
+{%- set arq = "img/titulo-" ~ nome ~ ".webp" -%}
+{%- if tem_imagem(arq) -%}
+{%- set d = dimensoes(arq) -%}
+<img class="tit-img {{ classe }}" src="{{ base }}{{ arq }}" alt="{{ alt }}" width="{{ d[0] // 2 }}" height="{{ d[1] // 2 }}">
+{%- else -%}
+<span class="tit-txt {{ classe }}">{{ texto or alt }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro rodape_contato() -%}
+<footer class="contato" id="contato">
+  <div class="contato-texto">
+    <h2>{{ titulo("entre-em-contato", "Entre em Contato", classe="tit-contato") }}</h2>
+    <p><a class="insta" href="https://www.instagram.com/poetadacalcada/" rel="noopener">Instagram @poetadacalcada</a></p>
+    <p class="direitos">© Allan Julianelli</p>
+  </div>
+  <img class="contato-barco" src="{{ base }}img/barco.webp" srcset="{{ base }}img/barco-pequena.webp 480w, {{ base }}img/barco.webp 960w" sizes="(min-width: 800px) 40vw, 90vw" alt="" loading="lazy" width="960" height="720">
+</footer>
+{%- endmacro %}

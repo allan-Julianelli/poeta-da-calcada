@@ -26,27 +26,27 @@ def test_constroi_pagina_de_cada_liberado(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
     assert (saida / "index.html").exists()
-    assert (saida / "poemas" / "primeiro" / "index.html").exists()
-    assert (saida / "poemas" / "terceiro" / "index.html").exists()
-    assert "Allan Julianelli – 1998" in (saida / "poemas" / "terceiro" / "index.html").read_text()
+    assert (saida / "poemas" / "primeiro.html").exists()
+    assert (saida / "poemas" / "terceiro.html").exists()
+    assert "Allan Julianelli – 1998" in (saida / "poemas" / "terceiro.html").read_text()
 
 
 def test_em_breve_so_no_indice_sem_link_e_sem_texto(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
-    assert not (saida / "poemas" / "segredo").exists()
+    assert not (saida / "poemas" / "segredo.html").exists()
     for html in saida.rglob("*.html"):
         assert "TEXTO-SECRETO" not in html.read_text()
-    indice = (saida / "poemas" / "index.html").read_text()
+    indice = (saida / "poesias.html").read_text()
     assert "Segredo" in indice and 'poemas/segredo' not in indice
 
 
 def test_anterior_proximo_pulam_em_breve(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
-    html = (saida / "poemas" / "primeiro" / "index.html").read_text()
+    html = (saida / "poemas" / "primeiro.html").read_text()
     assert "segredo" not in html.lower()
-    assert "poemas/terceiro/" in html
+    assert "poemas/terceiro.html" in html
 
 
 def test_poema_do_dia_nunca_e_em_breve(tmp_path):
@@ -76,7 +76,7 @@ def test_css_evita_rolagem_horizontal(tmp_path):
 def test_fontes_acompanham_o_site(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
-    assert (saida / "static" / "fonts" / "Lora-Italic-Variable.ttf").exists()
+    assert (saida / "static" / "fonts" / "Lora-Italic.woff2").exists()
 
 
 def test_epigrafe_aparece_depois_da_assinatura(tmp_path):
@@ -85,15 +85,44 @@ def test_epigrafe_aparece_depois_da_assinatura(tmp_path):
         "---\ntitulo: Terceiro\nparte: 1\nordem: 3\nstatus: liberado\nano: 1998\nepigrafe:\n- Citação X\n---\nverso\n", encoding="utf-8")
     saida = tmp_path / "dist"
     construir(c, saida, date(2026, 12, 19))
-    html = (saida / "poemas" / "terceiro" / "index.html").read_text()
+    html = (saida / "poemas" / "terceiro.html").read_text()
     assert html.index("Allan Julianelli – 1998") < html.index("Citação X")
 
 
 def test_links_relativos_funcionam_sem_servidor(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
-    poema = (saida / "poemas" / "primeiro" / "index.html").read_text()
-    assert 'href="../../static/site.css"' in poema
-    assert 'href="../../index.html"' in poema
+    poema = (saida / "poemas" / "primeiro.html").read_text()
+    assert 'href="../static/site.css"' in poema
+    assert 'href="../index.html"' in poema
     raiz = (saida / "index.html").read_text()
-    assert 'href="static/site.css"' in raiz and 'href="poemas/index.html"' in raiz
+    assert 'href="static/site.css"' in raiz and 'href="poesias.html"' in raiz
+
+
+def test_ano_so_o_ano_na_assinatura(tmp_path):
+    c = montar(tmp_path)
+    (c / "Poemas" / "3.md").write_text(
+        "---\ntitulo: Terceiro\nparte: 1\nordem: 3\nstatus: liberado\nano: Rio de Janeiro, 23/09/2013\n---\nverso\n", encoding="utf-8")
+    saida = tmp_path / "dist"
+    construir(c, saida, date(2026, 12, 19))
+    html = (saida / "poemas" / "terceiro.html").read_text()
+    assert "Allan Julianelli – 2013" in html and "23/09" not in html
+
+
+def test_menu_tem_as_quatro_opcoes_e_contato_no_rodape(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    for pagina in [saida / "index.html", saida / "poesias.html", saida / "livro.html", saida / "poemas" / "primeiro.html"]:
+        html = pagina.read_text()
+        for item in ("Poesias", "O Livro", "Sobre", "Contato"):
+            assert f">{item}</a>" in html
+        assert 'id="contato"' in html and "instagram.com/poetadacalcada" in html
+    assert "facebook" not in (saida / "index.html").read_text().lower()
+
+
+def test_imagens_vao_para_o_site(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    for nome in ("logo.webp", "rua-noite.webp", "barco.webp", "autor.webp"):
+        assert (saida / "img" / nome).exists()
+    assert not (saida / "img" / "originais").exists()

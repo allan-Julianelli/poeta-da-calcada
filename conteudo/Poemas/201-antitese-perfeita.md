@@ -3,6 +3,7 @@ titulo: Antítese perfeita
 parte: 2
 ordem: 1
 status: liberado
+destaque: false
 ---
 Num dia chuvoso, lados opostos se encontram.
 Lábios mornos, corpos quentes

@@ -3,6 +3,7 @@ titulo: Da paixão alucinada
 parte: 2
 ordem: 3
 status: liberado
+destaque: false
 ---
 Não quero amor, quero paixão.
 O amor é coisa doida,

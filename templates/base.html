@@ -1,3 +1,4 @@
+{% from "macros.html" import titulo, rodape_contato %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -5,24 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block titulo %}Poeta da Calçada{% endblock %}</title>
 <meta name="description" content="Poesia autoral de Allan Julianelli, o Poeta da Calçada. Rio de Janeiro.">
+<meta name="theme-color" content="#edeced">
+<link rel="icon" href="{{ base }}img/favicon.png">
+<link rel="preload" href="{{ base }}static/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ base }}static/site.css">
 </head>
-<body>
+<body class="{% block classe %}interna{% endblock %}">
+{% block topo %}
 <header class="topo">
-  <a class="marca" href="{{ base }}index.html">Poeta da Calçada</a>
-  <nav>
-    <a href="{{ base }}poemas/index.html">Poemas</a>
-    <a href="{{ base }}livro/index.html">O livro</a>
-    <a href="{{ base }}sobre/index.html">Sobre</a>
-  </nav>
+  <a class="logo-pequeno" href="{{ base }}index.html" aria-label="Poeta da Calçada, página inicial"><img src="{{ base }}img/logo.webp" alt="" width="46" height="48"></a>
+  {% include "menu.html" %}
 </header>
+{% endblock %}
 <main>
 {% block conteudo %}{% endblock %}
 </main>
-<footer class="rodape">
-  <span class="arroba">@poetadacalcada</span>
-  <a href="https://www.instagram.com/poetadacalcada/">Instagram</a>
-  <a href="https://www.facebook.com/">Facebook</a>
-</footer>
+{{ rodape_contato() }}
 </body>
 </html>

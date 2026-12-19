@@ -24,10 +24,23 @@ class Poema:
     status: str
     estrofes: list[list[str]] = field(default_factory=list)
     epigrafe: list[str] = field(default_factory=list)
+    destaque: bool = True
+
+    @property
+    def ano_exibicao(self) -> str | None:
+        """Só o ano, quando a data tiver ano; textos como 'abril de qualquer ano' ficam como estão."""
+        if not self.ano:
+            return None
+        anos = re.findall(r"(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)", self.ano)
+        return anos[-1] if anos else self.ano
 
     @property
     def assinatura(self) -> str:
-        return f"Allan Julianelli – {self.ano}" if self.ano else "Allan Julianelli"
+        return f"Allan Julianelli – {self.ano_exibicao}" if self.ano else "Allan Julianelli"
+
+    @property
+    def num_versos(self) -> int:
+        return sum(len(e) for e in self.estrofes)
 
 
 def _ler(arquivo: Path) -> Poema:
@@ -49,6 +62,7 @@ def _ler(arquivo: Path) -> Poema:
         status=meta.get("status", "em-breve"),
         estrofes=estrofes,
         epigrafe=[str(x) for x in meta.get("epigrafe", [])],
+        destaque=bool(meta.get("destaque", True)),
     )
 
 

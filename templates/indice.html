@@ -1,14 +1,16 @@
 {% extends "base.html" %}
-{% block titulo %}Poemas · Poeta da Calçada{% endblock %}
+{% from "macros.html" import titulo %}
+{% block titulo %}Poesias · Poeta da Calçada{% endblock %}
 {% block conteudo %}
-<h1>Poemas</h1>
+<div class="pagina">
+<h1>{{ titulo("poesias", "Poesias", classe="tit-pagina") }}</h1>
 {% for numero, itens in partes.items() %}
 <section class="parte">
   <h2>{% if 1 <= numero <= 7 %}<span class="num">{{ numero }}.</span> {% endif %}{{ nomes_partes[numero] }}</h2>
   <ul>
   {% for p in itens %}
     {% if p.status == "liberado" %}
-    <li><a href="{{ base }}poemas/{{ p.slug }}/index.html">{{ p.titulo }}</a></li>
+    <li><a href="{{ base }}poemas/{{ p.slug }}.html">{{ p.titulo }}</a></li>
     {% else %}
     <li class="embreve">{{ p.titulo }} <small>em breve</small></li>
     {% endif %}
@@ -16,4 +18,5 @@
   </ul>
 </section>
 {% endfor %}
+</div>
 {% endblock %}

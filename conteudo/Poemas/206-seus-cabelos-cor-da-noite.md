@@ -4,6 +4,7 @@ parte: 2
 ordem: 6
 status: liberado
 ano: ', o Poeta da Calçada'
+destaque: false
 ---
 A noite chega enorme,
 monstruosa,

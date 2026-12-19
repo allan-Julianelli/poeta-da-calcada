@@ -6,6 +6,7 @@ status: liberado
 ano: 06/09/2004
 epigrafe:
 - Levemente inspirado no poema "Se se morre de amor", de Gonçalves Dias.
+destaque: false
 ---
 Se eu morrer muito cedo?
 Quem vai chorar pranto sincero quando eu der o passo eterno?

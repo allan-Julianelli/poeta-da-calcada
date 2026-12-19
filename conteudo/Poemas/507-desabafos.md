@@ -4,6 +4,7 @@ parte: 5
 ordem: 7
 status: liberado
 ano: setembro de 2005
+destaque: false
 ---
 Preguiça de pensar!
 A história da minha vida me cansa!
