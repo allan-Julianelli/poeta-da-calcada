@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Poemas · Poeta da Calçada{% endblock %}
+{% block conteudo %}
+<h1>Poemas</h1>
+{% for numero, itens in partes.items() %}
+<section class="parte">
+  <h2>{% if 1 <= numero <= 7 %}<span class="num">{{ numero }}.</span> {% endif %}{{ nomes_partes[numero] }}</h2>
+  <ul>
+  {% for p in itens %}
+    {% if p.status == "liberado" %}
+    <li><a href="{{ base }}/poemas/{{ p.slug }}/">{{ p.titulo }}</a></li>
+    {% else %}
+    <li class="embreve">{{ p.titulo }} <small>em breve</small></li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

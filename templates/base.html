@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Poeta da Calçada{% endblock %}</title>
+<meta name="description" content="Poesia autoral de Allan Julianelli, o Poeta da Calçada. Rio de Janeiro.">
+<link rel="stylesheet" href="{{ base }}/static/site.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="{{ base }}/">Poeta da Calçada</a>
+  <nav>
+    <a href="{{ base }}/poemas/">Poemas</a>
+    <a href="{{ base }}/livro/">O livro</a>
+    <a href="{{ base }}/sobre/">Sobre</a>
+  </nav>
+</header>
+<main>
+{% block conteudo %}{% endblock %}
+</main>
+<footer class="rodape">
+  <span class="arroba">@poetadacalcada</span>
+  <a href="https://www.instagram.com/poetadacalcada/">Instagram</a>
+  <a href="https://www.facebook.com/">Facebook</a>
+</footer>
+</body>
+</html>

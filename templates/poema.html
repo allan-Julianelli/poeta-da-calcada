@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}{{ poema.titulo }} · Poeta da Calçada{% endblock %}
+{% block conteudo %}
+<article class="poema">
+  <h1>{{ poema.titulo }}</h1>
+  {% for estrofe in poema.estrofes %}
+  <p class="estrofe">{% for verso in estrofe %}{{ verso }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+  {% endfor %}
+  <p class="assinatura">{{ poema.assinatura }}</p>
+</article>
+<nav class="vizinhos">
+  {% if anterior %}<a href="{{ base }}/poemas/{{ anterior.slug }}/">← {{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
+  {% if proximo %}<a href="{{ base }}/poemas/{{ proximo.slug }}/">{{ proximo.titulo }} →</a>{% endif %}
+</nav>
+{% endblock %}

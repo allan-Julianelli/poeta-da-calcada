@@ -1,0 +1,73 @@
+from datetime import date
+from pathlib import Path
+
+from build.build import construir, poema_do_dia
+from build.poema import carregar
+
+MD = "---\ntitulo: {t}\nparte: {p}\nordem: {o}\nstatus: {s}\n{extra}---\n{corpo}\n"
+
+
+def criar(pasta: Path, nome, t, p, o, s, corpo="verso a\nverso b\n\nverso c", extra=""):
+    (pasta / nome).write_text(MD.format(t=t, p=p, o=o, s=s, corpo=corpo, extra=extra), encoding="utf-8")
+
+
+def montar(tmp_path):
+    c = tmp_path / "conteudo"
+    (c / "Poemas").mkdir(parents=True)
+    criar(c / "Poemas", "1.md", "Primeiro", 1, 1, "liberado")
+    criar(c / "Poemas", "2.md", "Segredo", 1, 2, "em-breve", corpo="TEXTO-SECRETO")
+    criar(c / "Poemas", "3.md", "Terceiro", 1, 3, "liberado", extra="ano: 1998\n")
+    (c / "sobre.md").write_text("Sobre o poeta.", encoding="utf-8")
+    (c / "livro.md").write_text("Sobre o livro.", encoding="utf-8")
+    return c
+
+
+def test_constroi_pagina_de_cada_liberado(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    assert (saida / "index.html").exists()
+    assert (saida / "poemas" / "primeiro" / "index.html").exists()
+    assert (saida / "poemas" / "terceiro" / "index.html").exists()
+    assert "Allan Julianelli – 1998" in (saida / "poemas" / "terceiro" / "index.html").read_text()
+
+
+def test_em_breve_so_no_indice_sem_link_e_sem_texto(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    assert not (saida / "poemas" / "segredo").exists()
+    for html in saida.rglob("*.html"):
+        assert "TEXTO-SECRETO" not in html.read_text()
+    indice = (saida / "poemas" / "index.html").read_text()
+    assert "Segredo" in indice and 'href="/poemas/segredo' not in indice
+
+
+def test_anterior_proximo_pulam_em_breve(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    html = (saida / "poemas" / "primeiro" / "index.html").read_text()
+    assert "segredo" not in html.lower()
+    assert "poemas/terceiro/" in html
+
+
+def test_poema_do_dia_nunca_e_em_breve(tmp_path):
+    ps = carregar(montar(tmp_path) / "Poemas")
+    for dia in range(1, 29):
+        assert poema_do_dia(ps, date(2026, 12, dia)).status == "liberado"
+
+
+def test_sem_liberados_entrada_nao_quebra(tmp_path):
+    c = tmp_path / "conteudo"
+    (c / "Poemas").mkdir(parents=True)
+    criar(c / "Poemas", "1.md", "Segredo", 1, 1, "em-breve")
+    (c / "sobre.md").write_text("x", encoding="utf-8")
+    (c / "livro.md").write_text("x", encoding="utf-8")
+    saida = tmp_path / "dist"
+    construir(c, saida, date(2026, 12, 19))
+    assert poema_do_dia(carregar(c / "Poemas"), date(2026, 12, 19)) is None
+    assert (saida / "index.html").exists()
+
+
+def test_css_evita_rolagem_horizontal(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    assert "overflow-wrap: anywhere" in (saida / "static" / "site.css").read_text()

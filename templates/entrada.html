@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="entrada">
+  <p class="frase">Poesia nua e crua, porque a vida não basta.</p>
+  {% if poema %}
+  <p class="rotulo">Poema do dia</p>
+  <article class="poema">
+    <h2><a href="{{ base }}/poemas/{{ poema.slug }}/">{{ poema.titulo }}</a></h2>
+    {% for estrofe in poema.estrofes %}
+    <p class="estrofe">{% for verso in estrofe %}{{ verso }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+    {% endfor %}
+    <p class="assinatura">{{ poema.assinatura }}</p>
+  </article>
+  {% endif %}
+  <p><a class="botao" href="{{ base }}/poemas/">Ver todos os poemas</a></p>
+</section>
+{% endblock %}
