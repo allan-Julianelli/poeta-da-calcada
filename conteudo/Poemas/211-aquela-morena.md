@@ -2,7 +2,8 @@
 titulo: Aquela morena
 parte: 2
 ordem: 11
-status: em-breve
+status: liberado
+ano: 28/03/2014
 ---
 Teu corpo moreno, morena,
 me leva ao êxtase…

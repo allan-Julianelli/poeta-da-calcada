@@ -2,7 +2,8 @@
 titulo: Copular
 parte: 2
 ordem: 10
-status: em-breve
+status: liberado
+ano: 13/12/2011
 ---
 Carne macia,
 ontem pensei em ti.
@@ -11,6 +12,7 @@ ululante,
 latejante...
 Gesto perfeito de amar sem limites,
 rainha da minha cama.
+
 Retorna logo pro meu leito,
 amante inominável!
 Loucura de corpos se entrelaçando,

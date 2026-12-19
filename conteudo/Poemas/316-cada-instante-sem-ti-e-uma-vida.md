@@ -2,7 +2,8 @@
 titulo: Cada instante sem ti é uma vida
 parte: 3
 ordem: 16
-status: em-breve
+status: liberado
+ano: 25/04/2014
 ---
 Quero viver sem medo,
 noites de loucura e sonho,

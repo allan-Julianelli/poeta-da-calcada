@@ -2,19 +2,22 @@
 titulo: Escrevi
 parte: 8
 ordem: 1
-status: em-breve
+status: liberado
 ano: abril de qualquer ano
 ---
 O poeta vive naquilo que escreve,
 seu silêncio é sua obra completa,
 sem ser poeta, escrevi...
+
 Descobri o amor e escrevi com uma ponta de pureza.
 Nos desencontros da vida,
 desandei, desconfigurei...
+
 Escrevi minhas sensações verdadeiras,
 Escrevi a natureza,
 Escrevi dúbios pensamentos jogados ao vento.
 Meus versos foram saindo um a um, naturalmente...
+
 Escrevi num caderno meus pensamentos mais ecléticos,
 Escrevi empedernido o meu jeito ferido,
 Escrevi as formas de uma história sem fim,
@@ -30,10 +33,12 @@ Escrevi a cidade de pedra,
 Escrevi o terror,
 Escrevi sobre minha prole em versos moles,
 Escrevi um poeminha para minha princesinha.
+
 E ia escrevendo cada vez mais,
 acertando,
 errando,
 como um teimoso eu ia tentando...
+
 Escrevi algumas elegias de tristeza rouca,
 algumas odes de alegrias em vão.
 Continuava...
@@ -42,6 +47,7 @@ Escrevi a menina loira,
 Escrevi José e Maria,
 Escrevi meus pensamentos lunáticos num poema pornográfico,
 Escrevi ainda mais...
+
 Escrevi o pranto chorado no recanto,
 Escrevi a lua com a tua mão,
 Escrevi uma rima, quase um ensaio, nas costas do teu agasalho,
@@ -63,6 +69,7 @@ Escrevi parábolas, umas certas, outras erradas,
 Escrevi com todo pudor sobre meu amor,
 Escrevi tudo isso e muito mais.
 Foi demais!
+
 Fiz dos pensamentos mais banais todos eles imortais,
 Escrevi as crianças,
 Escrevi a tempestade, depois a bonança,
@@ -73,6 +80,7 @@ Escrevi o Deus Ateu, o teu, nunca o meu,
 Escrevi o poeta adormecido,
 Escrevi teu sorriso
 E escrevi ainda mais...
+
 Escrevi Gonçalves Dias numa noite fria,
 Escrevi uma adaptação de Vinícius, produzindo assim um novo ritmo,
 Fui parnasiano escrevendo poemas insanos,
@@ -84,17 +92,21 @@ Escrevi um soneto banhado de sangue,
 Escrevi um poema encomendado,
 Era o início do fim do meu reinado,
 Escrevi um "happy end with your hands".
+
 Mas agora tudo jaz, morre a vida, o poeta, tudo mais,
 E eu não escrevia mais,
 Quero acordar tarde, rever as flores, o orvalho, tudo enfim,
 Posso também dormir pra sempre, ser o fim,
+
 Ficarei mudo,
 Minha pena quebrou de pena,
 Nada mais escrevi,
 Dou adeus aos versos que vão para o mundo em busca do infinito!
+
 Allan Julianelli – abril de qualquer ano
 F I M
 Poema incidental II
+
 Além do Amor
 Se tu queres que eu não chore mais
 Diga ao tempo que não passe mais

@@ -2,7 +2,7 @@
 titulo: À mulher que me amou
 parte: 4
 ordem: 1
-status: em-breve
+status: liberado
 ---
 Numa esquina qualquer da vida
 ela surgiu, feito mensagem não lida…

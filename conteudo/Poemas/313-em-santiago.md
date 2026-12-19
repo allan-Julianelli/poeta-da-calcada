@@ -2,7 +2,8 @@
 titulo: Em Santiago
 parte: 3
 ordem: 13
-status: em-breve
+status: liberado
+ano: Santiago, 19/04/2014
 ---
 Em Santiago,
 a porta da cordilheira,

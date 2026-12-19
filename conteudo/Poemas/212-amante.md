@@ -2,7 +2,8 @@
 titulo: Amante
 parte: 2
 ordem: 12
-status: em-breve
+status: liberado
+ano: Santiago, 17/04/2014
 ---
 Sou teu amante, sem receios,
 tua luxúria.

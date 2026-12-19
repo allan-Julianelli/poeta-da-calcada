@@ -2,7 +2,7 @@
 titulo: Cartas e cadeados
 parte: 3
 ordem: 2
-status: em-breve
+status: liberado
 ---
 "Que há num nome? Aquilo a que chamamos rosa, / com qualquer outro nome, teria o mesmo perfume."
 — William Shakespeare, Romeu e Julieta (tradução livre)

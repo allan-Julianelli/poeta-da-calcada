@@ -2,7 +2,10 @@
 titulo: Se eu morrer cedo?
 parte: 0
 ordem: 1
-status: em-breve
+status: liberado
+ano: 06/09/2004
+epigrafe:
+- Levemente inspirado no poema "Se se morre de amor", de Gonçalves Dias.
 ---
 Se eu morrer muito cedo?
 Quem vai chorar pranto sincero quando eu der o passo eterno?
@@ -16,6 +19,7 @@ Fim! Escrevam na minha lápide:
 "Aqui jaz um anônimo,
 nada deixou escrito,
 seu silêncio é sua obra completa..."
+
 Se eu morrer cedo, vejam vocês...
 Quis só o sol e a lua,
 sentir a chuva bater no meu corpo e o vento beijar meu rosto...
@@ -28,15 +32,18 @@ Desfrutei do mais perfeito dos encontros porque sempre podia partir,
 e partia...
 Até que um dia o amor chegou
 e dominou...
+
 Se eu morrer cedo, saibam: fui sempre uma criança que brincava.
 No meio do lodo eternizei o sonho na minha vida amarga,
 no meio da desesperança mantive sempre acesa a chama...
 O lótus!
+
 Se eu morrer cedo, lembrem: viajei por caminhos pedregosos,
 cercado de ventos corajosos.
 Fui nada mais do que eu...
 Ser cerebral, anormal...
 Quase medieval...
+
 Se eu morrer muito cedo, será que morrerei de amores?
 Será que morrerei em tua cama depois de amar como ninguém ama?
 Se eu morrer muito cedo sem ver os netos?
@@ -46,6 +53,7 @@ Se eu morrer cedo de infarto, quem terá, como eu tive, pensamentos primaveris p
 Se eu morrer cedo de preocupação, quem vai pegar na minha mão?
 Se eu morrer cedo, no ermo, de um ataque dos nervos?
 Se eu morrer cedo de vadiagem, como um "canis familiaris"?
+
 Como posso morrer cedo
 sem ter meu amor,
 sem viver a ventura de uma vida florida?
@@ -56,8 +64,9 @@ Se eu morrer cedo, quem vai fazer o que ninguém fez?
 Se eu morrer cedo, faz-me um favor:
 esquece de me esquecer,
 eterniza-me em tuas lembranças...
-Levemente inspirado no poema "Se se morre de amor", de Gonçalves Dias.
+
 Poema incidental
+
 Razão de Ser
 Escrevo. E pronto.
 Escrevo porque preciso,

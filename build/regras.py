@@ -24,7 +24,7 @@ def validar(poemas: list[Poema]) -> None:
             raise ValueError(f"Descartado não pode entrar no site: {p.titulo}")
         if "mendes" in p.assinatura.lower():
             raise ValueError(f"'Mendes' na assinatura de '{p.titulo}'")
-        for estrofe in p.estrofes:
-            for verso in estrofe:
-                if "[epígrafe" in verso.lower():
-                    raise ValueError(f"epígrafe pendente em '{p.titulo}'")
+        versos = [v for e in p.estrofes for v in e] + list(p.epigrafe)
+        for verso in versos:
+            if "[epígrafe" in verso.lower():
+                raise ValueError(f"epígrafe pendente em '{p.titulo}'")

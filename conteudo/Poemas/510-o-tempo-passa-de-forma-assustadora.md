@@ -2,7 +2,8 @@
 titulo: O tempo passa de forma assustadora
 parte: 5
 ordem: 10
-status: em-breve
+status: liberado
+ano: 13/12/2011
 ---
 O tempo passa de forma assustadora.
 Ontem era quinze,

@@ -2,7 +2,7 @@
 titulo: Amor latente
 parte: 1
 ordem: 4
-status: em-breve
+status: liberado
 ---
 Há anos adormecido,
 o amor vive quieto em mim…

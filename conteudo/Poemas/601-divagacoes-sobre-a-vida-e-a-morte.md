@@ -2,7 +2,7 @@
 titulo: Divagações sobre a vida e a morte
 parte: 6
 ordem: 1
-status: em-breve
+status: liberado
 ---
 Faz muito tempo que não tenho medo de morrer. Aprendi que temer o inevitável é sofrer duas vezes: uma pela expectativa, outra pelo fato em si.
 Tenho, sim, muito medo de não viver. De desperdiçar a vida.

@@ -2,7 +2,8 @@
 titulo: Vou te deixar partir
 parte: 3
 ordem: 10
-status: em-breve
+status: liberado
+ano: 07/04/2014
 ---
 Vou te deixar partir.
 Prefiro que partas,

@@ -45,3 +45,10 @@ def test_mendes_na_assinatura_falha():
 def test_status_invalido_falha():
     with pytest.raises(ValueError, match="status"):
         validar([mk(status="publicado")])
+
+
+def test_marcador_pendente_na_epigrafe_falha():
+    p = mk()
+    p.epigrafe = ["[epígrafe de Cecília Meireles: colar do original]"]
+    with pytest.raises(ValueError, match="epígrafe"):
+        validar([p])

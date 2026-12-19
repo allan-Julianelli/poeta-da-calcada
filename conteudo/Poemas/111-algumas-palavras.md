@@ -2,7 +2,8 @@
 titulo: Algumas palavras
 parte: 1
 ordem: 11
-status: em-breve
+status: liberado
+ano: ', 21/10/2004'
 ---
 Há sentimentos que ocultamos em nosso olhar e que nos exigem confissão. Anseiam expressar-se pela palavra, desejosos de se ouvirem em nossa voz; há emoções que querem mais que o silêncio acolhedor dos olhos… Desejam oferecer-se a outro olhar, pronunciando-se em carícia ao universo.
 No fim, quase sempre somos nós que guardamos no íntimo uma vida em solidão. Permitimos que as emoções adormeçam, sem lhes dar a chance de exalar seu perfume ou de desabrochar em nosso próprio jardim. Podamos o sentir e acolhemos uma vida insípida, sem sentido e desprovida de coragem. Deixamos de ganhar, de experimentar, pelo medo da derrota, pelo receio do acre sabor de uma lágrima. E não percebemos que o fel das renúncias vai ficando no coração e deixa marcas profundas.

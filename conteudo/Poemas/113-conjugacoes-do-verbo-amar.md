@@ -2,7 +2,8 @@
 titulo: Conjugações do verbo amar
 parte: 1
 ordem: 13
-status: em-breve
+status: liberado
+ano: 10/04/2014
 ---
 As conjugações de amar
 são quase infinitas…

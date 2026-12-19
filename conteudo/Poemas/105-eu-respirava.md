@@ -2,7 +2,7 @@
 titulo: Eu respirava…
 parte: 1
 ordem: 5
-status: em-breve
+status: liberado
 ---
 O amor,
 que eu já não sabia dizer,

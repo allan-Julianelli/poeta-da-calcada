@@ -2,7 +2,7 @@
 titulo: Nós amantes
 parte: 2
 ordem: 4
-status: em-breve
+status: liberado
 ---
 Na penumbra do quarto,
 teus olhos buscam o céu…

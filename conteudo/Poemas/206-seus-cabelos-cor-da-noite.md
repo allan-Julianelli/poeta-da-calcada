@@ -2,7 +2,8 @@
 titulo: Seus cabelos cor da noite
 parte: 2
 ordem: 6
-status: em-breve
+status: liberado
+ano: ', o Poeta da Calçada'
 ---
 A noite chega enorme,
 monstruosa,

@@ -2,7 +2,7 @@
 titulo: Ateu
 parte: 5
 ordem: 2
-status: em-breve
+status: liberado
 ---
 O mundo pulsa e eu vago,
 nessa metafísica, eu, talentoso (perfeito imbecil),

@@ -2,7 +2,7 @@
 titulo: Nós amantes II
 parte: 2
 ordem: 5
-status: em-breve
+status: liberado
 ---
 Amantes sem limites,
 sem culpa…
@@ -22,9 +22,8 @@ Até outra hora, menina,
 até a próxima escapada,
 até nosso próximo instante mágico — se houver —
 nessa dura vida de amante.
-"Apressa-te amor que amanhã eu morro,   
-que amanhã eu morro e não te vejo!!!"   
-Cecília Meireles
+
+"Apressa-te amor que amanhã eu morro, que amanhã eu morro e não te vejo!!!" Cecília Meireles
 “E de te amar assim, muito e amiúde
 É que um dia em teu corpo, de repente
 Hei de morrer de amar mais do que pude”

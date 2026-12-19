@@ -2,7 +2,7 @@
 titulo: Leviana
 parte: 4
 ordem: 3
-status: em-breve
+status: liberado
 ---
 É simples,
 dengosa,
@@ -12,6 +12,7 @@ de torpes modos,
 é artista sem arte,
 é noiva da lua
 num casamento santo entre fruto e raiz.
+
 Vi você andando, perfeita, sem erros triviais,
 seu batom vermelho,
 seu jeito gostoso, salutar.
@@ -19,6 +20,7 @@ Andava sem temores,
 tirando minha tranquilidade, como lhe é peculiar,
 seu jeans apertado moldando seu corpo, me convidando a pecar,
 seu top sensual me seduzia lentamente,
+
 aprisionando-me em você.
 Mulher leviana que passa fazendo graça,
 sua beleza provoca meu êxtase

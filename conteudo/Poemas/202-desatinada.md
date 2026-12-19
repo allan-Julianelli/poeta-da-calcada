@@ -2,7 +2,7 @@
 titulo: Desatinada
 parte: 2
 ordem: 2
-status: em-breve
+status: liberado
 ---
 Garota,
 quero teu corpo no meu corpo

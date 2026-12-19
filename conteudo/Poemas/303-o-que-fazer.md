@@ -2,7 +2,7 @@
 titulo: O que fazer?
 parte: 3
 ordem: 3
-status: em-breve
+status: liberado
 ---
 O que fazer com sonhos
 e

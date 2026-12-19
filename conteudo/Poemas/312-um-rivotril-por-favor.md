@@ -2,7 +2,8 @@
 titulo: Um rivotril, por favor
 parte: 3
 ordem: 12
-status: em-breve
+status: liberado
+ano: 16/04/2014
 ---
 Avião lotado,
 cada um na sua acomodação.

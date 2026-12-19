@@ -77,3 +77,13 @@ def test_fontes_acompanham_o_site(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
     assert (saida / "static" / "fonts" / "Lora-Italic-Variable.ttf").exists()
+
+
+def test_epigrafe_aparece_depois_da_assinatura(tmp_path):
+    c = montar(tmp_path)
+    (c / "Poemas" / "3.md").write_text(
+        "---\ntitulo: Terceiro\nparte: 1\nordem: 3\nstatus: liberado\nano: 1998\nepigrafe:\n- Citação X\n---\nverso\n", encoding="utf-8")
+    saida = tmp_path / "dist"
+    construir(c, saida, date(2026, 12, 19))
+    html = (saida / "poemas" / "terceiro" / "index.html").read_text()
+    assert html.index("Allan Julianelli – 1998") < html.index("Citação X")

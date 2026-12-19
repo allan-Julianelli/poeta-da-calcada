@@ -6,10 +6,11 @@ from build.regras import validar
 PASTA = Path(__file__).resolve().parent.parent / "conteudo" / "Poemas"
 
 
-def test_conteudo_valido_e_todos_em_breve_ou_liberados():
+def test_conteudo_valido_e_todos_liberados():
     ps = carregar(PASTA)
     validar(ps)
     assert len(ps) == 78
+    assert all(p.status == "liberado" for p in ps)
 
 
 def test_abre_e_fecha_como_o_livro():

@@ -23,6 +23,7 @@ class Poema:
     ano: str | None
     status: str
     estrofes: list[list[str]] = field(default_factory=list)
+    epigrafe: list[str] = field(default_factory=list)
 
     @property
     def assinatura(self) -> str:
@@ -47,6 +48,7 @@ def _ler(arquivo: Path) -> Poema:
         ano=str(ano) if ano else None,
         status=meta.get("status", "em-breve"),
         estrofes=estrofes,
+        epigrafe=[str(x) for x in meta.get("epigrafe", [])],
     )
 
 

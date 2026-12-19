@@ -2,7 +2,7 @@
 titulo: Da paixão alucinada
 parte: 2
 ordem: 3
-status: em-breve
+status: liberado
 ---
 Não quero amor, quero paixão.
 O amor é coisa doida,
@@ -12,6 +12,7 @@ A paixão, qual som de guitarras,
 é querer possuir possuindo;
 é querer ainda mais, pois não atino
 em como conter tal vulcão.
+
 Quero lanhar tua pele (que é tão macia),
 macular essa beleza que me endoida,
 explodir em delírio e fantasia,
