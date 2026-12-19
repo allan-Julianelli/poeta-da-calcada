@@ -3,7 +3,6 @@ titulo: Quem me dera
 parte: 1
 ordem: 7
 status: liberado
-destaque: false
 ---
 Quem me dera respirar poesia,
 sentir seu calor na noite fria,

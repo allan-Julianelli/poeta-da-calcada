@@ -112,7 +112,7 @@ def test_ano_so_o_ano_na_assinatura(tmp_path):
 def test_menu_tem_as_quatro_opcoes_e_contato_no_rodape(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
-    for pagina in [saida / "index.html", saida / "poesias.html", saida / "livro.html", saida / "poemas" / "primeiro.html"]:
+    for pagina in [saida / "index.html", saida / "livro.html", saida / "poemas" / "primeiro.html"]:
         html = pagina.read_text()
         for item in ("Poesias", "O Livro", "Sobre", "Contato"):
             assert f">{item}</a>" in html
@@ -126,3 +126,19 @@ def test_imagens_vao_para_o_site(tmp_path):
     for nome in ("logo.webp", "rua-noite.webp", "barco.webp", "autor.webp"):
         assert (saida / "img" / nome).exists()
     assert not (saida / "img" / "originais").exists()
+
+
+def test_so_escrevi_fica_fora_do_poema_do_dia():
+    ps = carregar(Path(__file__).resolve().parent.parent / "conteudo" / "Poemas")
+    fora = [p.titulo for p in ps if p.status == "liberado" and not p.destaque]
+    assert fora == ["Escrevi"]
+
+
+def test_poesias_sem_contato_e_com_home_por_ultimo(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    html = (saida / "poesias.html").read_text()
+    assert 'id="contato"' not in html and ">Contato</a>" not in html
+    menu = html[html.index('class="menu"'):html.index("</nav>")]
+    assert menu.rindex(">Home</a>") > menu.rindex(">Sobre</a>")
+    assert 'href="index.html"' in html  # a logo também volta para a home

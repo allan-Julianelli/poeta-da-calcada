@@ -4,7 +4,6 @@ parte: 6
 ordem: 7
 status: liberado
 ano: 09/10/2004
-destaque: false
 ---
 Peço desculpas pela vileza dos pensamentos...
 Pelas noites insones rolando em tua cama,

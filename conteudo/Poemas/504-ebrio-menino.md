@@ -3,7 +3,6 @@ titulo: Ébrio Menino
 parte: 5
 ordem: 4
 status: liberado
-destaque: false
 ---
 Fez-se inanimado,
 com palavras incompletas:

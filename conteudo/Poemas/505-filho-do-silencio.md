@@ -4,7 +4,6 @@ parte: 5
 ordem: 5
 status: liberado
 ano: 22/08/1992
-destaque: false
 ---
 Nascido do sol,
 sob a luz de uma quimera,

@@ -4,6 +4,7 @@ parte: 8
 ordem: 1
 status: liberado
 ano: abril de qualquer ano
+destaque: false
 ---
 O poeta vive naquilo que escreve,
 seu silêncio é sua obra completa,

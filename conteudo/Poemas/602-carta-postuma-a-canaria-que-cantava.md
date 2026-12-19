@@ -3,7 +3,6 @@ titulo: Carta póstuma à canária que cantava
 parte: 6
 ordem: 2
 status: liberado
-destaque: false
 ---
 Na feira de lá bem longe,
 num dos pets de rua qualquer,

@@ -4,7 +4,6 @@ parte: 3
 ordem: 6
 status: liberado
 ano: 15/03/2006
-destaque: false
 ---
 Aos quinze dias do mês de março do ano de mil novecentos e setenta e três,
 nesta cidade do Rio de Janeiro... Nasceu!

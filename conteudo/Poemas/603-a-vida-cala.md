@@ -3,7 +3,6 @@ titulo: A vida cala
 parte: 6
 ordem: 3
 status: liberado
-destaque: false
 ---
 A roupa juvenil,
 o batom cobrindo a boca adolescente.

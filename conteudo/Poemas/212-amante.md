@@ -4,7 +4,6 @@ parte: 2
 ordem: 12
 status: liberado
 ano: Santiago, 17/04/2014
-destaque: false
 ---
 Sou teu amante, sem receios,
 tua luxúria.

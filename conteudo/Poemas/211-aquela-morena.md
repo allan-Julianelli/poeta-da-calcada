@@ -4,7 +4,6 @@ parte: 2
 ordem: 11
 status: liberado
 ano: 28/03/2014
-destaque: false
 ---
 Teu corpo moreno, morena,
 me leva ao êxtase…

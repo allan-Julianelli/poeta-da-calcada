@@ -4,7 +4,6 @@ parte: 2
 ordem: 13
 status: liberado
 ano: 05/07/2015
-destaque: false
 ---
 Onde me levou o amor?
 Aos limites do sofrimento,

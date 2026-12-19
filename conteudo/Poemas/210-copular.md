@@ -4,7 +4,6 @@ parte: 2
 ordem: 10
 status: liberado
 ano: 13/12/2011
-destaque: false
 ---
 Carne macia,
 ontem pensei em ti.

@@ -4,7 +4,6 @@ parte: 2
 ordem: 9
 status: liberado
 ano: '2011'
-destaque: false
 ---
 Na penumbra do quarto vejo seus olhos buscando os céus.
 Nossos corpos se procuram...

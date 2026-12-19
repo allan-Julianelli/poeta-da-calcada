@@ -3,7 +3,6 @@ titulo: Nós amantes II
 parte: 2
 ordem: 5
 status: liberado
-destaque: false
 ---
 Amantes sem limites,
 sem culpa…

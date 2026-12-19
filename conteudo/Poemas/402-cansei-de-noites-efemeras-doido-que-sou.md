@@ -3,7 +3,6 @@ titulo: Cansei de noites efêmeras (doido que sou)
 parte: 4
 ordem: 2
 status: liberado
-destaque: false
 ---
 Assovia a voz do vento aos meus ouvidos
 enquanto a vida passa num longa em minha retina.

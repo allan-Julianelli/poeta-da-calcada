@@ -15,12 +15,12 @@
 {% block topo %}
 <header class="topo">
   <a class="logo-pequeno" href="{{ base }}index.html" aria-label="Poeta da Calçada, página inicial"><img src="{{ base }}img/logo.webp" alt="" width="46" height="48"></a>
-  {% include "menu.html" %}
+  {% block menu %}{% include "menu.html" %}{% endblock %}
 </header>
 {% endblock %}
 <main>
 {% block conteudo %}{% endblock %}
 </main>
-{{ rodape_contato() }}
+{% block rodape %}{{ rodape_contato() }}{% endblock %}
 </body>
 </html>

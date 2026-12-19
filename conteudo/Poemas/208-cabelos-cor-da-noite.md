@@ -4,7 +4,6 @@ parte: 2
 ordem: 8
 status: liberado
 ano: 01/03/2004
-destaque: false
 ---
 A noite chega enorme, monstruosa,
 agarrando os sonhos, redimindo os pecados...

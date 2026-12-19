@@ -23,12 +23,11 @@ NOMES_PARTES = {
     7: "O ofício",
     8: "Fecho",
 }
-MAX_VERSOS_DO_DIA = 28
 
 
 def candidatos_do_dia(poemas: list[Poema]) -> list[Poema]:
-    """Poemas liberados, marcados como destaque e curtos o bastante para a página de entrada."""
-    return [p for p in publicaveis(poemas) if p.destaque and p.num_versos <= MAX_VERSOS_DO_DIA]
+    """Poemas liberados que podem aparecer como poema do dia (só fica de fora o que tiver destaque: false)."""
+    return [p for p in publicaveis(poemas) if p.destaque]
 
 
 def poema_do_dia(poemas: list[Poema], hoje: date) -> Poema | None:

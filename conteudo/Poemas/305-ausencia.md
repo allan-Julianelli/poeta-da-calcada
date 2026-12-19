@@ -4,7 +4,6 @@ parte: 3
 ordem: 5
 status: liberado
 ano: 23/06/2004
-destaque: false
 ---
 Era quase dia
 e o sol se escondia, cinzento e triste...

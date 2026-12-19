@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% from "macros.html" import titulo %}
 {% block titulo %}Poesias · Poeta da Calçada{% endblock %}
+{% block menu %}
+<nav class="menu" aria-label="Principal">
+  <a href="{{ base }}poesias.html">Poesias</a>
+  <a href="{{ base }}livro.html">O Livro</a>
+  <a href="{{ base }}index.html#sobre">Sobre</a>
+  <a href="{{ base }}index.html">Home</a>
+</nav>
+{% endblock %}
+{% block rodape %}{% endblock %}
 {% block classe %}interna larga{% endblock %}
 {% block conteudo %}
 <div class="pagina pagina-larga">
