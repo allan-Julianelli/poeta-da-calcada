@@ -71,3 +71,9 @@ def test_css_evita_rolagem_horizontal(tmp_path):
     saida = tmp_path / "dist"
     construir(montar(tmp_path), saida, date(2026, 12, 19))
     assert "overflow-wrap: anywhere" in (saida / "static" / "site.css").read_text()
+
+
+def test_fontes_acompanham_o_site(tmp_path):
+    saida = tmp_path / "dist"
+    construir(montar(tmp_path), saida, date(2026, 12, 19))
+    assert (saida / "static" / "fonts" / "Lora-Italic-Variable.ttf").exists()

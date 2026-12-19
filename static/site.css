@@ -1,3 +1,5 @@
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Variable.ttf"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Italic-Variable.ttf"); font-weight: 400 700; font-style: italic; font-display: swap; }
 :root { --papel:#ECE3CF; --tinta:#261F1A; --suave:#786858; }
 * { box-sizing: border-box; }
 html { font-size: 18px; }
@@ -6,7 +8,8 @@ body { margin:0; background:var(--papel); color:var(--tinta);
 main, .topo, .rodape { max-width:34rem; margin:0 auto; padding:1rem 1.25rem; }
 .topo { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.5rem; }
 .marca { font-style:italic; font-size:1.2rem; text-decoration:none; color:var(--tinta); }
-nav a { margin-left:1rem; color:var(--suave); text-decoration:none; }
+.topo nav { display:flex; gap:1rem; }
+nav a { margin:0; color:var(--suave); text-decoration:none; }
 nav a:hover, .marca:hover { text-decoration:underline; }
 a { color:var(--tinta); }
 h1, h2 { font-weight:500; line-height:1.3; }
