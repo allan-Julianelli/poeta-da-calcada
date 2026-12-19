@@ -2,8 +2,9 @@
 {% from "macros.html" import titulo %}
 {% block titulo %}Poesias · Poeta da Calçada{% endblock %}
 {% block conteudo %}
-<div class="pagina">
+<div class="pagina pagina-larga">
 <h1>{{ titulo("poesias", "Poesias", classe="tit-pagina") }}</h1>
+<div class="colunas">
 {% for numero, itens in partes.items() %}
 <section class="parte">
   <h2>{% if 1 <= numero <= 7 %}<span class="num">{{ numero }}.</span> {% endif %}{{ nomes_partes[numero] }}</h2>
@@ -18,5 +19,6 @@
   </ul>
 </section>
 {% endfor %}
+</div>
 </div>
 {% endblock %}

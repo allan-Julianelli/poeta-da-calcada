@@ -28,24 +28,25 @@ h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; }
 .menu a:hover, .menu a:focus-visible { color: var(--tinta); border-bottom-color: currentColor; }
 
 /* topo das páginas internas */
-.topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 4rem); }
-.logo-pequeno img { width: 46px; height: auto; }
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem clamp(1rem, 5vw, 4rem); }
+.topo .menu { font-size: clamp(1rem, 1.3vw, 1.2rem); gap: clamp(1.2rem, 2.5vw, 2.4rem); }
+.logo-pequeno img { width: clamp(72px, 9vw, 120px); height: auto; }
 
 /* início: hero */
-.hero { padding: 1.2rem clamp(1rem, 5vw, 4rem) clamp(2rem, 6vw, 4.5rem); }
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 1.2rem clamp(1rem, 5vw, 4rem) clamp(2rem, 6vw, 4.5rem); }
 .hero .menu { justify-content: flex-end; }
-.hero-marca { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3.5rem); margin-top: clamp(1rem, 4vw, 3rem); }
-.hero-logo { width: clamp(110px, 22vw, 240px); }
-.tit-hero { width: clamp(220px, 40vw, 440px); }
+.hero-marca { flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3.5rem); padding-bottom: 4vh; }
+.hero-logo { width: clamp(110px, min(22vw, 34vh), 320px); }
+.tit-hero { width: clamp(220px, min(40vw, 62vh), 640px); }
 .tit-txt { font-family: var(--serif); }
 .slogan { font-family: var(--sans); color: var(--suave); margin: 1rem 0 0; font-size: clamp(.95rem, 1.6vw, 1.2rem); }
 
 /* poema do dia */
-.dia { background: var(--preto); color: var(--branco); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 34rem; }
+.dia { background: var(--preto); color: var(--branco); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; min-height: 100svh; }
 .dia-foto, .dia-foto img { width: 100%; height: 100%; }
 .dia-foto img { object-fit: cover; }
 .dia-texto { padding: clamp(1.5rem, 5vw, 4rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.6rem; }
-.tit-dia { width: clamp(200px, 32vw, 360px); margin-inline: auto; }
+.tit-dia { width: clamp(200px, min(32vw, 50vh), 460px); margin-inline: auto; }
 .dia-poema { font-family: var(--sans); font-weight: 700; font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.6; }
 .dia-poema h3 { font-size: 1.15em; margin-bottom: 1rem; }
 .dia-poema h3 a { text-decoration: none; }
@@ -93,10 +94,19 @@ h1, h2, h3 { font-weight: 600; line-height: 1.2; margin: 0; }
 .vizinhos a { text-decoration: none; border-bottom: 1px solid var(--suave); }
 .pagina .todos { text-align: center; }
 
+/* Poesias: duas colunas no computador */
+.pagina-larga { max-width: 64rem; }
+@media (min-width: 800px) {
+  .colunas { column-count: 2; column-gap: 4rem; }
+  .colunas .parte { break-inside: avoid; margin-top: 0; margin-bottom: 2rem; }
+}
+
 /* celular: a foto da rua vira uma faixa no alto da seção do poema */
 @media (max-width: 799px) {
   .dia { grid-template-columns: 1fr; min-height: 0; }
   .dia-foto, .dia-foto img { height: 13rem; }
+  .dia-texto { flex: 1; }
+  .dia { grid-template-rows: auto 1fr; }
   .dia-foto img { object-position: center 35%; }
   .sobre, .contato { grid-template-columns: 1fr; }
   .sobre-foto { order: -1; max-width: 20rem; margin-inline: auto; }
